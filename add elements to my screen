@@ -1,0 +1,39 @@
+import pygame
+
+# Initialize pygame
+pygame.init()
+
+# Create the game screen
+screen = pygame.display.set_mode((500, 400))
+pygame.display.set_caption("My First Game Screen")
+
+# Define colors (R, G, B)
+WHITE = (255, 255, 255)
+BLUE = (0, 0, 255)
+BLACK = (0, 0, 0)
+
+# Set up font
+font = pygame.font.SysFont("Arial", 30)
+
+# Game loop
+run = True
+while run:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+
+    # Fill the background
+    screen.fill(WHITE)
+
+    # Draw a rectangle (x, y, width, height)
+    pygame.draw.rect(screen, BLUE, (150, 120, 200, 100))
+
+    # Render text
+    text = font.render("Hello, Pygame!", True, BLACK)
+    screen.blit(text, (150, 250))
+
+    # Update the display
+    pygame.display.update()
+
+# Quit pygame
+pygame.quit()
